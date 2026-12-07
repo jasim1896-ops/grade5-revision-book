@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مراجعة اللغة العربية – الصف الخامس</title>
+<meta name="description" content="كتاب مراجعة تفاعلي للغة العربية للصف الخامس: دروس قصيرة، تدريب، واختباران على هيكل الوزارة، ويعمل بدون إنترنت.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F3F0E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14181F" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مراجعة العربي">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Amiri:wght@400;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Amiri:wght@400;700&display=swap"></noscript>
+<style>
+/* عمود واحد هادئ للآيباد: أرقام الفصول فوق، أزرار كبيرة، والتصحيح تحت كل سؤال مباشرة */
+:root{
+  --bg:#F3F0E8; --card:#FFFFFF; --ink:#1B2230; --mute:#5A6273; --line:#DDD6C6; --line2:#B9AE96;
+  --accent:#0F7A5C; --accent-ink:#FFFFFF; --sel:#E3F2EC;
+  --g:#B5562A; --g-bg:#F9E7DD; --r:#2B5FB8; --r-bg:#E2EBFB; --w:#7A4CA8; --w-bg:#EFE5F8; --x:#A0720C; --x-bg:#FBF0D3;
+  --good:#16794A; --good-bg:#DDF4E7; --bad:#B83232; --bad-bg:#FBE3E3; --warn-bg:#FFF4D9;
+  --sans:Cairo,"Geeza Pro","Noto Sans Arabic","Noto Naskh Arabic",Tahoma,system-ui,-apple-system,sans-serif;
+  --serif:Amiri,"Geeza Pro","Noto Naskh Arabic","Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14181F; --card:#1E2430; --ink:#ECEEF2; --mute:#A3ABBA; --line:#323A4A; --line2:#55607A;
+  --accent:#4FD1A5; --accent-ink:#0E1512; --sel:#1C3A31;
+  --g:#FF9D6E; --g-bg:#3A2418; --r:#8DB3FF; --r-bg:#1C2A45; --w:#C9A2F0; --w-bg:#2E2140; --x:#F0C35A; --x-bg:#3A2F12;
+  --good:#52D68C; --good-bg:#12301F; --bad:#FF8484; --bad-bg:#3A1A1A; --warn-bg:#3A2F14; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14181F; --card:#1E2430; --ink:#ECEEF2; --mute:#A3ABBA; --line:#323A4A; --line2:#55607A;
+  --accent:#4FD1A5; --accent-ink:#0E1512; --sel:#1C3A31;
+  --g:#FF9D6E; --g-bg:#3A2418; --r:#8DB3FF; --r-bg:#1C2A45; --w:#C9A2F0; --w-bg:#2E2140; --x:#F0C35A; --x-bg:#3A2F12;
+  --good:#52D68C; --good-bg:#12301F; --bad:#FF8484; --bad-bg:#3A1A1A; --warn-bg:#3A2F14; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 19px/1.8 var(--sans);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  -webkit-tap-highlight-color:transparent;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+button,input,textarea{font:inherit;color:inherit;touch-action:manipulation}
+h1,h2,h3{font-family:var(--sans);font-weight:800;line-height:1.35;margin:0;text-wrap:balance}
+p{margin:0 0 .5em}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:920px;margin:0 auto;padding-bottom:64px}
+
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:10px;align-items:center;padding:10px 0;background:var(--bg);border-bottom:1px solid var(--line)}
+.home,.theme{flex:0 0 auto;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;text-decoration:none;border:0;cursor:pointer}
+.home{background:var(--ink);color:var(--bg)}
+.theme{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;flex:1;min-width:0;padding:3px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font:800 19px var(--sans);text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line)}
+.chip.g{border-color:var(--g)} .chip.r{border-color:var(--r)} .chip.w{border-color:var(--w)} .chip.x{border-color:var(--x)}
+.chip[aria-current="page"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+.hero{padding:24px 0 8px}
+.eyebrow{font:800 14px/1 var(--sans);color:var(--mute);margin-bottom:10px}
+.hero h1{font-size:clamp(30px,6vw,46px)}
+.lead{max-width:62ch;color:var(--mute);margin-top:10px}
+.overall{display:flex;align-items:center;gap:14px;margin:18px 0 22px;flex-wrap:wrap}
+.overall .bar{flex:1;min-width:180px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:6px;padding:16px;background:var(--card);border:2px solid var(--line);border-radius:16px;text-decoration:none;color:inherit;min-width:0}
+.card:active{background:var(--sel)}
+.card-top{display:flex;justify-content:space-between;align-items:center}
+.num{font:800 36px/1 var(--sans)}
+.card h2{font-size:22px}
+.src{font-size:15px;color:var(--mute);margin:0;overflow-wrap:anywhere}
+.tag{font:800 13px/1 var(--sans);padding:7px 10px;border-radius:8px}
+.tag.g,.card.g .num{color:var(--g)} .tag.g{background:var(--g-bg)}
+.tag.r,.card.r .num{color:var(--r)} .tag.r{background:var(--r-bg)}
+.tag.w,.card.w .num{color:var(--w)} .tag.w{background:var(--w-bg)}
+.tag.x,.card.x .num{color:var(--x)} .tag.x{background:var(--x-bg)}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:6px}
+.stat{font-size:16px;color:var(--mute);margin:0}
+
+.ch-head{margin:22px 0 14px;display:flex;flex-direction:column;gap:8px}
+.ch-head h1{font-size:clamp(28px,5vw,40px)}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0 18px}
+.seg{display:inline-flex;border:2px solid var(--line2);border-radius:12px;overflow:hidden}
+.seg button{min-height:46px;padding:0 18px;border:0;background:var(--card);font-weight:800;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.mode-note{font-size:16px;color:var(--mute);margin:0;flex:1;min-width:200px}
+details.learn{margin:0 0 26px}
+details.learn>summary{cursor:pointer;font:800 23px var(--sans);min-height:48px;display:flex;align-items:center;margin-bottom:12px}
+.learn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.lcard{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+.lcard.wide{grid-column:1/-1}
+.lcard h3{font-size:20px}
+.ex{background:var(--sel);border-radius:10px;padding:6px 12px;margin:8px 0;display:inline-block}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:440px;font-size:17px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}
+th{background:var(--sel)}
+.lh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+
+.sec{margin:34px 0}
+.sec h2{font-size:25px}
+.note{color:var(--mute);margin:6px 0 10px;font-size:17px}
+.passage,.poem-wrap{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0}
+.passage p{margin:0 0 .6em;text-align:justify}
+.poem{display:grid;grid-template-columns:2em 1fr 1fr;gap:6px 18px;font:400 23px/1.9 var(--serif)}
+.poem .pn{color:var(--mute);font:700 16px/2.6 var(--sans)}
+@media (max-width:560px){.poem{grid-template-columns:1.6em 1fr;font-size:21px}.poem span:nth-child(3n){grid-column:2;padding-right:1.2em;margin-bottom:8px}}
+
+.q{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.q.is-good{border-color:var(--good)} .q.is-bad{border-color:var(--bad)}
+.qhead{display:flex;gap:12px;align-items:flex-start}
+.qno{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:800 16px var(--sans);margin-top:4px}
+.qtxt{flex:1;min-width:0;font-size:21px;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:14px}
+.opt{min-height:54px;padding:8px 14px;border:2px solid var(--line2);border-radius:12px;background:var(--card);color:var(--ink);font-weight:700;font-size:19px;text-align:right;cursor:pointer;line-height:1.6}
+.opt .l{color:var(--mute);margin-left:6px}
+.opt:active{background:var(--sel)}
+.opt.sel{border-color:var(--accent);background:var(--sel)}
+.opt.good{border-color:var(--good);background:var(--good-bg)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt.reveal{border-color:var(--good);border-style:dashed}
+.opt:disabled{color:var(--ink);cursor:default}
+.blank{display:inline-block;min-width:90px;border-bottom:3px solid var(--line2);text-align:center;font-weight:800;margin:0 4px}
+.blank.good{color:var(--good);border-color:var(--good)} .blank.bad{color:var(--bad);border-color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{min-height:50px;padding:0 20px;border-radius:12px;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:19px}
+.fb.good{background:var(--good-bg)} .fb.bad{background:var(--bad-bg)} .fb.hint{background:var(--warn-bg)}
+.fb small{display:block;margin-top:6px;color:var(--mute);font-size:16px}
+.fb-tools{margin-top:10px}
+textarea.txt{display:block;width:100%;margin-top:14px;padding:12px 14px;border-radius:12px;border:2px solid var(--line2);background:var(--card);font-weight:600;font-size:19px;min-height:110px;resize:vertical;direction:rtl}
+.checks{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.res{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;margin:34px 0}
+.res h2{font-size:25px;margin-bottom:10px}
+.big{font:800 42px/1 var(--sans)}
+
+.say{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:2px solid var(--accent);background:transparent;color:var(--accent);font:800 16px/1 var(--sans);cursor:pointer}
+.say.on{background:var(--accent);color:var(--accent-ink)}
+.no-tts .say,.no-ar .say{display:none}
+
+@media (max-width:520px){body{font-size:18px}.qtxt{font-size:19px}.opts{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top" aria-label="الفصول">
+ <a class="home" href="#home" aria-label="الرئيسية"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></a>
+ <div class="chips" id="chips"></div>
+ <button type="button" class="theme" id="theme" aria-label="تبديل الوضع الفاتح والداكن"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button>
+</nav>
+<main id="app"></main>
+</div>
+<script src="data.js"></script>
+<script>
+(function(){
+'use strict';
+const app=document.getElementById('app'),chips=document.getElementById('chips'),root=document.documentElement;
+const KEY='g5ar-v1';
+let store={a:{},exam:{},theme:''};
+try{const s=localStorage.getItem(KEY);if(s){const o=JSON.parse(s);if(o&&o.a){store=Object.assign(store,o);if(!store.exam)store.exam={};}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const strip=s=>String(s).replace(/<[^>]*>/g,'');
+const norm=s=>String(s).replace(/\s+/g,' ').trim();
+const okSet=q=>Array.isArray(q.ans)?q.ans:[q.ans];
+const rec=q=>store.a[q.id]||(store.a[q.id]={});
+const examOn=n=>Object.prototype.hasOwnProperty.call(store.exam,n)?!!store.exam[n]:!!(CH[n-1]&&CH[n-1].exam);
+const reveal=r=>{r.rev=true;if(r.first===undefined)r.first=!!r.ok;};
+const clear=r=>{r.sel=null;r.rev=false;r.ok=false;r.shown=false;r.saved=false;r.ticks=[];};
+const LET=['أ','ب','ت','ث','ج','ح'];
+const KIND={g:'نحو وإملاء',r:'قراءة',w:'كتابة',x:'اختبار'};
+const els={};
+
+/* ---------- theme ---------- */
+function applyTheme(){if(store.theme)root.setAttribute('data-theme',store.theme);else root.removeAttribute('data-theme');}
+applyTheme();
+document.getElementById('theme').addEventListener('click',()=>{
+  const dark=store.theme?store.theme==='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+  store.theme=dark?'light':'dark';applyTheme();save();
+});
+
+/* ---------- stats ---------- */
+function stats(ch){
+  let total=0,done=0,scored=0,first=0,pending=0,wrong=0;
+  for(const q of ch.all){
+    if(q.survey)continue;
+    total++;
+    const r=store.a[q.id];
+    if(r&&r.rev)done++;
+    else if(r&&(q.t==='choice'?r.sel!=null:(examOn(ch.n)&&!!norm(r.sel||''))))pending++;
+    if(!q.free){scored++;if(r&&r.first)first++;}
+    if(r&&r.rev&&!r.ok&&!q.free)wrong++;
+  }
+  return{total,done,scored,first,pending,wrong};
+}
+
+/* ---------- listen: speechSynthesis, starts only after a tap, hides itself when unavailable ---------- */
+const TTS=(()=>{try{return 'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window&&!!window.speechSynthesis;}catch(e){return false;}})();
+if(!TTS)root.classList.add('no-tts');
+let voices=[],tok=0,cur=null;
+const normLang=l=>String(l||'').replace('_','-').toLowerCase();
+function loadVoices(){
+  if(!TTS)return;
+  try{voices=speechSynthesis.getVoices()||[];}catch(e){voices=[];}
+  root.classList.toggle('no-ar',voices.length>0&&!voices.some(v=>normLang(v.lang).indexOf('ar')===0));
+}
+if(TTS){loadVoices();try{speechSynthesis.addEventListener('voiceschanged',loadVoices);}catch(e){try{speechSynthesis.onvoiceschanged=loadVoices;}catch(e2){}}}
+function pickVoice(lang){
+  const pool=voices.filter(v=>normLang(v.lang).indexOf(lang)===0);
+  if(!pool.length)return null;
+  const pref=lang==='ar'?['ar-ae','ar-sa','ar-001','ar']:['en-gb','en-us','en'];
+  for(const p of pref){const v=pool.find(x=>normLang(x.lang)===p);if(v)return v;}
+  return pool[0];
+}
+function speakable(host){
+  const c=host.cloneNode(true);
+  c.querySelectorAll('.say,.no-say,svg,input,textarea,button.opt .l').forEach(n=>n.remove());
+  return c.textContent.replace(/___/g,' ... ').replace(/[←→]/g,'، ').replace(/[·•]/g,'، ').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}️]/gu,'').replace(/\s+/g,' ').trim();
+}
+function segments(text){
+  const re=/[؀-ۿ]+(?:[\s،؟؛.,:!?()«»\-–0-9]+[؀-ۿ]+)*|[^؀-ۿ]+/g,out=[];let m;
+  while((m=re.exec(text))){const s=m[0];if(!/[A-Za-z0-9؀-ۿ]/.test(s)){if(out.length)out[out.length-1].text+=s;continue;}
+    out.push({lang:/[؀-ۿ]/.test(s)?'ar':'en',text:s});}
+  return out;
+}
+function setSayBtn(b,on){b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('on',on);const t=b.querySelector('.say-t');if(t)t.textContent=on?'إيقاف':'استمع';}
+function stopSpeak(){tok++;if(TTS){try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();}catch(e){}}if(cur){setSayBtn(cur,false);cur=null;}}
+function speakFrom(btn){
+  if(!TTS)return;
+  const host=btn.closest('[data-say]');if(!host)return;
+  if(cur===btn){stopSpeak();return;}
+  stopSpeak();
+  const segs=segments(speakable(host));if(!segs.length)return;
+  const my=++tok;cur=btn;setSayBtn(btn,true);
+  segs.forEach((s,i)=>{
+    const u=new SpeechSynthesisUtterance(s.text),v=pickVoice(s.lang);
+    u.lang=v?v.lang:(s.lang==='ar'?'ar-SA':'en-GB');if(v)u.voice=v;u.rate=.9;
+    if(i===segs.length-1){const done=()=>{if(tok===my){setSayBtn(btn,false);cur=null;}};u.onend=done;u.onerror=done;}
+    try{speechSynthesis.speak(u);}catch(e){if(i===segs.length-1){setSayBtn(btn,false);cur=null;}}
+  });
+}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.say');if(b){e.preventDefault();speakFrom(b);}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSpeak();});
+const sayBtn=()=>`<button type="button" class="say" aria-pressed="false" aria-label="استمع"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:scaleX(-1)"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><span class="say-t">استمع</span></button>`;
+const withSay=h=>String(h).replace(/@SAY@/g,sayBtn());
+
+/* ---------- navigation ---------- */
+chips.innerHTML=CH.map(c=>`<a class="chip ${c.kind}" href="#ch-${c.n}" aria-label="الفصل ${c.n}: ${esc(c.title)}">${c.n}</a>`).join('');
+function markNav(n){chips.querySelectorAll('.chip').forEach((a,i)=>{if(i+1===n){a.setAttribute('aria-current','page');try{a.scrollIntoView({inline:'center',block:'nearest'});}catch(e){}}else a.removeAttribute('aria-current');});}
+function route(){
+  stopSpeak();
+  const m=/^ch-(\d+)$/.exec(location.hash.replace('#',''));
+  const n=m&&CH[+m[1]-1]?+m[1]:0;
+  if(n)showChapter(n);else showHome();
+  markNav(n);window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+
+/* ---------- home ---------- */
+function showHome(){
+  let T=0,D=0,S=0,F=0;
+  const cards=CH.map(ch=>{
+    const s=stats(ch);T+=s.total;D+=s.done;S+=s.scored;F+=s.first;
+    const pct=s.total?Math.round(100*s.done/s.total):0;
+    return `<a class="card ${ch.kind}" href="#ch-${ch.n}"><div class="card-top"><span class="num">${ch.n}</span><span class="tag ${ch.kind}">${KIND[ch.kind]}</span></div><h2>${ch.title}</h2><p class="src">${ch.sub}</p><div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div><p class="stat">أجبت عن ${s.done} من ${s.total}${s.done?` · ${s.first} صحيحة من أول مرة`:''}</p></a>`;
+  }).join('');
+  const pct=T?Math.round(100*D/T):0;
+  app.innerHTML=`<div class="hero"><p class="eyebrow">الفصل الدراسي الأول · حسب هيكل الوزارة</p><h1>مراجعة اللغة العربية – الصف الخامس</h1>
+  <div class="lead" data-say><div class="lh"><span>كيف أستخدم الكتاب؟</span>${sayBtn()}</div><p>اقرأ الدرس القصير أولًا، ثم أجب. بعد كل إجابة يظهر لك هل هي صحيحة، والإجابة الصحيحة، والشرح. الفصول من 1 إلى 9 للتدريب على المهارات، والفصلان 10 و11 اختباران كاملان على هيكل الامتحان: 33 سؤالًا، 100 درجة، 150 دقيقة.</p></div>
+  <div class="overall"><div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div><span class="stat">أجبت عن ${D} من ${T} · ${F} من ${S} صحيحة من أول مرة</span></div></div><div class="grid">${cards}</div>`;
+}
+
+/* ---------- question rendering ---------- */
+function qEl(q,no){
+  const el=document.createElement('article');
+  el.id=q.id;el.dataset.no=no;
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&el.contains(b)&&!b.classList.contains('say'))act(el,q,b);});
+  el.addEventListener('input',e=>{if(e.target.matches('.txt'))rec(q).sel=e.target.value;});
+  el.addEventListener('change',e=>{if(e.target.matches('.txt'))save();});
+  els[q.id]={el,q};
+  paint(el,q);
+  return el;
+}
+function paint(el,q){
+  const r=store.a[q.id],rev=!!(r&&r.rev);
+  el.className='q'+(rev&&!q.survey&&!q.free?(r.ok?' is-good':' is-bad'):'');
+  const body=q.t==='choice'?bodyChoice(q,r):bodyWrite(q,r);
+  el.innerHTML=`<div class="qhead"><span class="qno">${el.dataset.no}</span><div class="qtxt">${body.head}</div></div>${body.rest}`;
+  refresh(q.ch);
+}
+const FB=(c,h)=>`<div class="fb ${c}" data-say>${h}<div class="fb-tools">${sayBtn()}</div></div>`;
+const RETRY='<div class="row"><button type="button" class="btn ghost retry">حاول مرة ثانية</button></div>';
+const SAVED='<p class="stat" style="margin-top:10px">انحفظت إجابتك. ستعرف النتيجة عندما تضغط «أنهِ الاختبار».</p>';
+function bodyChoice(q,r){
+  const rev=!!(r&&r.rev),sel=r&&r.sel!=null?r.sel:null,lock=rev&&!q.survey;
+  let head=q.q;
+  if(head.indexOf('___')>=0){
+    const t=sel!=null?strip(q.opts[sel]):'&nbsp;';
+    head=head.replace('___',`<span class="blank${lock?(r.ok?' good':' bad'):''}">${t}</span>`);
+  }
+  const ok=okSet(q),letters=q.opts.length>2&&!q.survey;
+  const opts=q.opts.map((o,i)=>{
+    let c='opt';const s=sel===i;
+    if(s)c+=' sel';
+    if(lock){const isOk=ok.indexOf(i)>=0;if(isOk)c+=s?' good':' reveal';else if(s)c+=' bad';}
+    return `<button type="button" class="${c}" data-i="${i}"${lock?' disabled':''} aria-pressed="${s}">${letters?`<span class="l">(${LET[i]})</span>`:''}${o}</button>`;
+  }).join('');
+  let rest=`<div class="opts">${opts}</div>`;
+  if(q.survey&&sel!=null)rest+=`<p class="stat" style="margin-top:10px">أحسنت! ✔</p>`;
+  if(!rev&&sel!=null&&!q.survey&&examOn(q.ch))rest+=SAVED;
+  if(lock){
+    const best=q.best!=null?q.best:ok[0];
+    if(r.ok){
+      const note=q.best!=null&&r.sel!==q.best?`<small>وأيضًا: «${strip(q.opts[q.best])}».</small>`:'';
+      rest+=FB('good',`<b>أحسنت! ✔</b> ${q.why}${note}`);
+    }else{
+      rest+=FB('bad',`<b>ليس تمامًا.</b> الإجابة الصحيحة: <b>${ok.map(i=>strip(q.opts[i])).join(' أو ')}</b>.<br>${q.why}`)+RETRY;
+    }
+  }
+  return{head,rest};
+}
+function bodyWrite(q,r){
+  r=r||{};const rev=!!r.rev,ex=examOn(q.ch);
+  let rest=`<textarea class="txt" rows="3" placeholder="${esc(q.ph||'اكتب إجابتك هنا')}"${rev?' disabled':''} aria-label="إجابتك">${esc(r.sel||'')}</textarea>`;
+  if(q.free){
+    if(!rev&&!ex)rest+=`<div class="row"><button type="button" class="btn show">أظهر مثالًا</button></div>`;
+    else if(!rev&&ex)rest+=r.saved?SAVED:`<div class="row"><button type="button" class="btn save">احفظ الإجابة</button></div>`;
+    else rest+=FB('hint',`<b>مثال:</b><br>${q.model}<small>إجابتك ممكن تكون مختلفة. المهم أن تتبع نفس الطريقة.</small>`);
+  }else{
+    if(!r.shown&&!rev){
+      if(ex)rest+=r.saved?SAVED:`<div class="row"><button type="button" class="btn save">احفظ الإجابة</button></div>`;
+      else rest+=`<div class="row"><button type="button" class="btn show">أظهر الإجابة النموذجية</button></div>`;
+    }
+    if(r.shown&&!rev){
+      const t=r.ticks||[];
+      rest+=FB('hint',`<b>الإجابة النموذجية:</b> ${q.model}`)+`<p style="margin:12px 0 0"><b>هل كتبت هذه الأفكار؟</b> اضغط على كل فكرة كتبتها.</p><div class="checks">${q.checks.map((c,i)=>`<button type="button" class="opt tick${t.indexOf(i)>=0?' sel':''}" data-i="${i}" aria-pressed="${t.indexOf(i)>=0}">${t.indexOf(i)>=0?'✔ ':''}${c}</button>`).join('')}</div><div class="row"><button type="button" class="btn done">تمّ</button></div>`;
+    }
+    if(rev)rest+=r.ok?FB('good',`<b>ممتاز! ✔</b> كتبت كل الأفكار المطلوبة.<small>الإجابة النموذجية: ${q.model}</small>`):FB('bad',`<b>محاولة جيدة.</b> اقرأ الإجابة النموذجية وانتبه للفكرة الناقصة.<small>${q.model}</small>`)+RETRY;
+  }
+  return{head:q.q,rest};
+}
+function act(el,q,b){
+  const r=rec(q);
+  if(b.classList.contains('retry')){clear(r);save();paint(el,q);return;}
+  if(b.classList.contains('tick')){const i=+b.dataset.i,t=(r.ticks||[]).slice(),k=t.indexOf(i);k<0?t.push(i):t.splice(k,1);r.ticks=t;save();paint(el,q);return;}
+  if(b.classList.contains('done')){r.ok=(r.ticks||[]).length===q.checks.length;reveal(r);save();paint(el,q);return;}
+  if(b.classList.contains('save')){const inp=el.querySelector('.txt');r.sel=inp?inp.value:'';r.saved=!!norm(r.sel);save();paint(el,q);return;}
+  if(b.classList.contains('show')){
+    const inp=el.querySelector('.txt');if(inp)r.sel=inp.value;
+    if(q.free){r.rev=true;r.ok=true;r.first=true;}else r.shown=true;
+    save();paint(el,q);return;
+  }
+  if(b.classList.contains('opt')){
+    if(r.rev&&!q.survey)return;
+    const i=+b.dataset.i;r.sel=i;
+    if(q.survey){r.rev=true;r.ok=true;r.first=true;}
+    else{r.ok=okSet(q).indexOf(i)>=0;if(!examOn(q.ch))reveal(r);}
+    save();paint(el,q);
+  }
+}
+
+/* ---------- chapter ---------- */
+function showChapter(n){
+  const ch=CH[n-1];
+  const learn=`<details class="learn" open><summary>تعلّم أولًا</summary><div class="learn-grid">${ch.learn.map(c=>`<div class="lcard${c.wide?' wide':''}" data-say><div class="lh"><h3>${c.t}</h3>${sayBtn()}</div>${c.h}</div>`).join('')}</div></details>`;
+  const secs=ch.sections.map(s=>`<section class="sec"><h2>${s.h}</h2>${s.note?`<p class="note">${s.note}</p>`:''}${withSay(s.pre||'')}${s.qs.map(q=>`<div class="qslot" data-id="${q.id}"></div>`).join('')}</section>`).join('');
+  app.innerHTML=`<div class="ch-head"><div><span class="tag ${ch.kind}">${KIND[ch.kind]} · الفصل ${n}</span></div><h1>${ch.title}</h1><p class="src">${ch.sub}</p></div>
+  <div class="toolbar"><div class="seg" role="group" aria-label="الوضع"><button type="button" data-mode="0" aria-pressed="${!examOn(n)}">تدريب</button><button type="button" data-mode="1" aria-pressed="${examOn(n)}">اختبار</button></div><p class="mode-note" id="mnote"></p></div>
+  ${learn}${secs}<div class="res" id="res"></div>`;
+  let k=0;
+  ch.sections.forEach(s=>s.qs.forEach(q=>{k++;app.querySelector(`.qslot[data-id="${q.id}"]`).replaceWith(qEl(q,String(k)));}));
+  const note=()=>{document.getElementById('mnote').textContent=examOn(n)?'وضع الاختبار: لن ترى إن كانت إجابتك صحيحة حتى تضغط «أنهِ الاختبار» في الأسفل.':'وضع التدريب: ترى الإجابة والشرح مباشرة بعد ما تجاوب.';};
+  note();
+  app.querySelector('.seg').addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    store.exam[n]=b.dataset.mode==='1';save();
+    app.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    note();ch.all.forEach(q=>paint(els[q.id].el,q));refresh(n);
+  });
+  document.getElementById('res').addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    const a=b.dataset.act;
+    if(a==='finish'){
+      ch.all.forEach(q=>{
+        const r=store.a[q.id];if(!r||r.rev)return;
+        if(q.t==='choice'){if(r.sel!=null){r.ok=okSet(q).indexOf(r.sel)>=0;reveal(r);}}
+        else if(q.free){if(norm(r.sel||'')){r.rev=true;r.ok=true;r.first=true;}}
+        else if(norm(r.sel||''))r.shown=true;
+      });
+      save();ch.all.forEach(q=>paint(els[q.id].el,q));
+      document.getElementById('res').scrollIntoView({block:'start'});
+    }
+    if(a==='redo'){
+      let first=null;
+      ch.all.forEach(q=>{const r=store.a[q.id];if(r&&r.rev&&!r.ok&&!q.free){clear(r);paint(els[q.id].el,q);if(!first)first=els[q.id].el;}});
+      save();if(first)first.scrollIntoView({block:'center'});
+    }
+    if(a==='reset'){
+      if(b.dataset.armed){ch.all.forEach(q=>{delete store.a[q.id];paint(els[q.id].el,q);});save();window.scrollTo(0,0);}
+      else{b.dataset.armed='1';b.textContent='اضغط مرة ثانية للتأكيد';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='ابدأ الفصل من جديد';}},3000);}
+    }
+  });
+  refresh(n);
+}
+function refresh(n){
+  const res=document.getElementById('res');if(!res)return;
+  const ch=CH[n-1],s=stats(ch),pct=s.total?Math.round(100*s.done/s.total):0,on=examOn(n);
+  const next=n<CH.length?`<a class="btn" href="#ch-${n+1}">الفصل التالي</a>`:`<a class="btn" href="#home">كل الفصول</a>`;
+  const pend=s.pending+ch.all.filter(q=>{const r=store.a[q.id];return q.t==='write'&&!q.free&&r&&r.shown&&!r.rev;}).length;
+  res.innerHTML=`<h2>تقدّمك</h2><div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div>
+  <p style="margin:12px 0 0"><span class="big">${s.first}</span> <span class="stat">من ${s.scored} صحيحة من أول مرة · أجبت عن ${s.done} من ${s.total}</span></p>
+  ${s.pending?`<p class="note">${s.pending} إجابة محفوظة تنتظر التصحيح.</p>`:''}
+  ${s.wrong?`<p class="note">${s.wrong} تحتاج تصحيح. اضغط «حاول مرة ثانية» على السؤال الأحمر، أو الزر تحت.</p>`:''}
+  ${pend&&!s.pending?`<p class="note">قارن إجاباتك المكتوبة بالإجابة النموذجية، ثم اضغط «تمّ».</p>`:''}
+  <div class="row">${on&&s.pending?'<button type="button" class="btn" data-act="finish">أنهِ الاختبار</button>':''}${s.wrong?'<button type="button" class="btn ghost" data-act="redo">أعد الأسئلة الخاطئة</button>':''}${next}<button type="button" class="btn ghost" data-act="reset">ابدأ الفصل من جديد</button></div>`;
+}
+
+route();
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{});});}
+})();
+</script>
+</body>
+</html>
